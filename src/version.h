@@ -41,7 +41,7 @@ const char *GetVersionString();
 
 /** Lots of different version numbers **/
 
-#define VERSIONSTR "g3.7.1_legacy_EarKiller6002s_Games_Edition"
+#define VERSIONSTR "g3.7.1_legacy_EarKiller6002s_Games_Edit"
 
 // The version as seen in the Windows resource
 #define RC_FILEVERSION 3,7,1,0
