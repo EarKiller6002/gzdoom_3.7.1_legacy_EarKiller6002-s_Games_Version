@@ -925,6 +925,7 @@ set (PCH_SOURCES
 	gameconfigfile.cpp
 	gi.cpp
 	gitinfo.cpp
+	videoplayer.cpp
 	hu_scores.cpp
 	i_module.cpp
 	i_net.cpp
