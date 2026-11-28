@@ -23,4 +23,7 @@ To build GZDoom, please see the [wiki](https://zdoom.org/wiki/) and see the "Pro
 ## Attention from Andrey "EarKiller6002" Perfiliev
 
 ATTENTION!
-I did not change anything global in this version of GZDoom. I just made changes to the files located in "wadsrc/static", which are located in the "gzdoom.pk3" file. And I just use this engine in this particular version for my projects.
+I did not change anything very global in this version of GZDoom. I just made changes to the files located in "wadsrc/static", which are located in the "gzdoom.pk3" file. And I just use this engine in this particular version for my projects.
+
+P.S.
+Just I make a little change in the file "hw_drawlist.cpp" (from "src\hwrenderer\scene\") and in the file "tarray.h" (from directory "src").
