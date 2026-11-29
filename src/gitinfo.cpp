@@ -36,30 +36,37 @@
 
 #include "gitinfo.h"
 #include "version.h"
+#include <stdio.h>
+#include <windows.h>
 
 const char *GetGitDescription()
 {
-	return GIT_DESCRIPTION;
+    return VERSIONSTR;
 }
 
 const char *GetGitHash()
 {
-	return GIT_HASH;
+    return "0";
 }
 
 const char *GetGitTime()
 {
-	return GIT_TIME;
+    static char timeBuffer[64] = { 0 };
+    if (timeBuffer[0] == '\0')
+    {
+        TIME_ZONE_INFORMATION tzi;
+        GetTimeZoneInformation(&tzi);
+        // Bias хранится в минутах со знаком минус (для UTC+12 это -720)
+        int offsetMinutes = -tzi.Bias;
+        int hours = offsetMinutes / 60;
+        int mins = abs(offsetMinutes % 60);
+
+        snprintf(timeBuffer, sizeof(timeBuffer), "%s %s %+03d%02d", __DATE__, __TIME__, hours, mins);
+    }
+    return timeBuffer;
 }
 
 const char *GetVersionString()
 {
-	if (GetGitDescription()[0] == '\0')
-	{
-		return VERSIONSTR;
-	}
-	else
-	{
-		return GIT_DESCRIPTION;
-	}
+    return VERSIONSTR;
 }
