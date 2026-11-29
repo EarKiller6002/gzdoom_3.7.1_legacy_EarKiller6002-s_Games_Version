@@ -56,7 +56,6 @@ const char *GetGitTime()
     {
         TIME_ZONE_INFORMATION tzi;
         GetTimeZoneInformation(&tzi);
-        // Bias хранится в минутах со знаком минус (для UTC+12 это -720)
         int offsetMinutes = -tzi.Bias;
         int hours = offsetMinutes / 60;
         int mins = abs(offsetMinutes % 60);
